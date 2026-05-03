@@ -2,7 +2,7 @@ import { useState } from "react";
 import AuthScreen from "./components/AuthScreen";
 import Header from "./components/Header";
 import TabNav from "./components/TabNav";
-import BookingSidebar from "./components/BookingSidebar";
+import BookingSidebar, { MobileBottomBar } from "./components/BookingSidebar";
 import ServicesStep from "./components/ServicesStep";
 import ProfessionalStep from "./components/ProfessionalStep";
 import TimeStep from "./components/TimeStep";
@@ -57,12 +57,17 @@ export default function App() {
     return <AuthScreen onLogin={handleLogin} />;
   }
 
+  const isContinueDisabled =
+    (currentStep === 0 && selectedServices.length === 0) ||
+    (currentStep === 1 && !selectedProfessional) ||
+    (currentStep === 2 && (!selectedDate || !selectedTime));
+
   return (
     <div className="min-h-screen bg-[#F8F8F8]">
       <Header user={user} onLogout={handleLogout} />
       <TabNav currentStep={currentStep} onStepClick={setCurrentStep} />
 
-      <div className="flex flex-col md:flex-row gap-6 p-6 max-w-6xl mx-auto">
+      <div className="flex flex-col md:flex-row gap-6 p-4 md:p-6 pb-24 md:pb-6 max-w-6xl mx-auto">
         <main className="flex-1 min-w-0">
           {currentStep === 0 && (
             <ServicesStep
@@ -95,8 +100,9 @@ export default function App() {
           )}
         </main>
 
+        {/* Desktop sidebar — hidden on mobile */}
         {currentStep < 3 && (
-          <aside className="w-full md:w-80 shrink-0">
+          <aside className="hidden md:block md:w-80 shrink-0">
             <BookingSidebar
               selectedServices={selectedServices}
               currentStep={currentStep}
@@ -108,6 +114,15 @@ export default function App() {
           </aside>
         )}
       </div>
+
+      {/* Mobile sticky bottom bar — rendered outside aside so fixed positioning works */}
+      {currentStep < 3 && (
+        <MobileBottomBar
+          selectedServices={selectedServices}
+          isContinueDisabled={isContinueDisabled}
+          onContinue={handleContinue}
+        />
+      )}
 
       {showModal && <ConfirmationModal onClose={handleCloseModal} />}
     </div>

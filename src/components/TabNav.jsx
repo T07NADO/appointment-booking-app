@@ -2,7 +2,7 @@ const STEPS = ["Services", "Professional", "Time", "Confirm"];
 
 export default function TabNav({ currentStep, onStepClick }) {
   return (
-    <nav className="bg-white border-b border-gray-100 px-6 py-4">
+    <nav className="bg-white border-b border-gray-100 px-4 md:px-6 py-3 md:py-4">
       <ol className="flex items-center max-w-6xl mx-auto">
         {STEPS.map((label, i) => {
           const isActive = i === currentStep;
@@ -15,7 +15,7 @@ export default function TabNav({ currentStep, onStepClick }) {
                 onClick={() => isCompleted && onStepClick(i)}
                 disabled={isFuture || isActive}
                 className={[
-                  "flex items-center gap-2 text-sm font-medium transition-colors",
+                  "flex items-center gap-1.5 text-sm font-medium transition-colors min-w-0",
                   isActive && "text-brand",
                   isCompleted && "text-gray-500 hover:text-brand cursor-pointer",
                   isFuture && "text-gray-300 cursor-not-allowed",
@@ -31,13 +31,20 @@ export default function TabNav({ currentStep, onStepClick }) {
                 >
                   {isCompleted ? "✓" : i + 1}
                 </span>
-                <span className={isActive ? "font-semibold" : ""}>{label}</span>
+                {/* Show label only for active step on mobile; all labels on desktop */}
+                <span className={[
+                  "truncate",
+                  isActive ? "font-semibold" : "",
+                  !isActive ? "hidden md:inline" : "",
+                ].join(" ")}>
+                  {label}
+                </span>
               </button>
 
               {i < STEPS.length - 1 && (
                 <div
                   className={[
-                    "flex-1 h-px mx-3",
+                    "flex-1 h-px mx-1.5 md:mx-3",
                     isCompleted ? "bg-brand" : "bg-gray-200",
                   ].join(" ")}
                 />

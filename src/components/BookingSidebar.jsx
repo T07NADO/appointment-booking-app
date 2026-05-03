@@ -8,6 +8,48 @@ function StarRating({ rating }) {
   );
 }
 
+function ContinueButton({ disabled, onClick, className = "" }) {
+  return (
+    <button
+      onClick={onClick}
+      disabled={disabled}
+      className={[
+        "py-3 rounded-xl text-sm font-semibold transition-colors",
+        disabled
+          ? "bg-gray-100 text-gray-400 cursor-not-allowed"
+          : "bg-brand text-white hover:bg-gray-800",
+        className,
+      ].join(" ")}
+    >
+      Continue
+    </button>
+  );
+}
+
+// Mobile sticky bottom bar — rendered at root level in App.jsx (outside aside)
+export function MobileBottomBar({ selectedServices, isContinueDisabled, onContinue }) {
+  const total = selectedServices.reduce((sum, s) => sum + s.price, 0);
+
+  return (
+    <div className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-gray-100 px-4 py-3 flex items-center gap-3 shadow-[0_-4px_12px_rgba(0,0,0,0.06)]">
+      <div className="flex-1 min-w-0">
+        {selectedServices.length > 0 ? (
+          <>
+            <p className="text-xs text-gray-400 leading-none mb-0.5">
+              {selectedServices.length} service{selectedServices.length > 1 ? "s" : ""}
+            </p>
+            <p className="text-base font-bold text-brand">₹{total.toLocaleString("en-IN")}</p>
+          </>
+        ) : (
+          <p className="text-sm text-gray-400">No services selected</p>
+        )}
+      </div>
+      <ContinueButton disabled={isContinueDisabled} onClick={onContinue} className="px-6 shrink-0" />
+    </div>
+  );
+}
+
+// Desktop sticky side panel
 export default function BookingSidebar({
   selectedServices,
   currentStep,
@@ -58,18 +100,7 @@ export default function BookingSidebar({
         )}
       </div>
 
-      <button
-        onClick={onContinue}
-        disabled={isContinueDisabled}
-        className={[
-          "w-full py-3 rounded-xl text-sm font-semibold transition-colors",
-          isContinueDisabled
-            ? "bg-gray-100 text-gray-400 cursor-not-allowed"
-            : "bg-brand text-white hover:bg-gray-800",
-        ].join(" ")}
-      >
-        Continue
-      </button>
+      <ContinueButton disabled={isContinueDisabled} onClick={onContinue} className="w-full" />
     </div>
   );
 }
