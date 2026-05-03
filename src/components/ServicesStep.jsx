@@ -37,7 +37,7 @@ export default function ServicesStep({ selectedServices, onToggleService }) {
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2 flex-wrap">
                   <span className="font-semibold text-sm text-brand">{service.title}</span>
-                  <span className="text-xs text-gray-400 bg-gray-50 rounded px-2 py-0.5">{service.duration}</span>
+                  <span className="text-xs text-brand bg-brand-light rounded px-2 py-0.5">{service.duration}</span>
                 </div>
                 <p className="text-xs text-gray-500 mt-1 leading-relaxed">{service.description}</p>
                 <p className="text-sm font-semibold text-brand mt-2">₹{service.price.toLocaleString("en-IN")}</p>
@@ -48,7 +48,7 @@ export default function ServicesStep({ selectedServices, onToggleService }) {
                 className={[
                   "shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-lg font-bold transition-colors border-2",
                   isSelected
-                    ? "border-brand bg-brand text-white hover:bg-gray-800"
+                    ? "border-brand bg-brand text-white hover:bg-brand-dark"
                     : "border-gray-300 bg-white text-gray-500 hover:border-brand hover:text-brand",
                 ].join(" ")}
               >

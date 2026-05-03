@@ -63,7 +63,7 @@ export default function App() {
     (currentStep === 2 && (!selectedDate || !selectedTime));
 
   return (
-    <div className="min-h-screen bg-[#F8F8F8]">
+    <div className="min-h-screen bg-surface">
       <Header user={user} onLogout={handleLogout} />
       <TabNav currentStep={currentStep} onStepClick={setCurrentStep} />
 
@@ -100,7 +100,7 @@ export default function App() {
           )}
         </main>
 
-        {/* Desktop sidebar — hidden on mobile */}
+        {/* Desktop sidebar (hidden on mobile) */}
         {currentStep < 3 && (
           <aside className="hidden md:block md:w-80 shrink-0">
             <BookingSidebar
@@ -115,7 +115,7 @@ export default function App() {
         )}
       </div>
 
-      {/* Mobile sticky bottom bar — rendered outside aside so fixed positioning works */}
+      {/* Mobile sticky bottom bar, rendered outside aside so fixed positioning works */}
       {currentStep < 3 && (
         <MobileBottomBar
           selectedServices={selectedServices}

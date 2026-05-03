@@ -4,7 +4,14 @@ export default {
   theme: {
     extend: {
       fontFamily: { sans: ["DM Sans", "sans-serif"] },
-      colors: { brand: "#1A1A1A" },
+      colors: {
+        brand: {
+          DEFAULT: "#B04828",
+          dark: "#8B3820",
+          light: "#FAE8E3",
+        },
+        surface: "#F4EEE8",
+      },
     },
   },
   plugins: [],

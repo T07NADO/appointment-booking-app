@@ -1,10 +1,21 @@
 import { professionals } from "../data/professionals";
 
+function HalfStar() {
+  return (
+    <span className="relative inline-block">
+      <span>☆</span>
+      <span className="absolute inset-0 overflow-hidden w-1/2">★</span>
+    </span>
+  );
+}
+
 function Stars({ rating }) {
+  const full = Math.floor(rating);
+  const hasHalf = rating % 1 >= 0.5;
   return (
     <span className="text-amber-400 text-xs">
-      {"★".repeat(Math.floor(rating))}
-      {rating % 1 >= 0.5 ? "½" : ""}
+      {"★".repeat(full)}
+      {hasHalf && <HalfStar />}
     </span>
   );
 }
@@ -26,9 +37,11 @@ export default function ProfessionalStep({ selectedProfessional, onSelectProfess
                 isSelected ? "border-brand" : "border-transparent hover:border-gray-200",
               ].join(" ")}
             >
-              <div className="w-12 h-12 rounded-full bg-brand text-white flex items-center justify-center text-sm font-bold shrink-0">
-                {prof.name.split(" ").map((n) => n[0]).join("")}
-              </div>
+              <img
+                src={prof.avatar}
+                alt={prof.name}
+                className="w-12 h-12 rounded-full object-cover shrink-0"
+              />
               <div className="flex-1 min-w-0">
                 <p className="font-semibold text-sm text-brand">{prof.name}</p>
                 <p className="text-xs text-gray-500 mt-0.5">{prof.speciality}</p>

@@ -1,9 +1,21 @@
+function HalfStar() {
+  return (
+    <span className="relative inline-block">
+      <span>☆</span>
+      <span className="absolute inset-0 overflow-hidden w-1/2">★</span>
+    </span>
+  );
+}
+
 function StarRating({ rating }) {
+  const full = Math.floor(rating);
+  const hasHalf = rating % 1 >= 0.5;
+  const empty = 5 - Math.ceil(rating);
   return (
     <span className="text-amber-400 text-sm">
-      {"★".repeat(Math.floor(rating))}
-      {rating % 1 >= 0.5 ? "½" : ""}
-      {"☆".repeat(5 - Math.ceil(rating))}
+      {"★".repeat(full)}
+      {hasHalf && <HalfStar />}
+      {"☆".repeat(empty)}
     </span>
   );
 }
@@ -17,7 +29,7 @@ function ContinueButton({ disabled, onClick, className = "" }) {
         "py-3 rounded-xl text-sm font-semibold transition-colors",
         disabled
           ? "bg-gray-100 text-gray-400 cursor-not-allowed"
-          : "bg-brand text-white hover:bg-gray-800",
+          : "bg-brand text-white hover:bg-brand-dark",
         className,
       ].join(" ")}
     >
@@ -26,7 +38,7 @@ function ContinueButton({ disabled, onClick, className = "" }) {
   );
 }
 
-// Mobile sticky bottom bar — rendered at root level in App.jsx (outside aside)
+// Mobile sticky bottom bar, rendered at root level in App.jsx (outside aside)
 export function MobileBottomBar({ selectedServices, isContinueDisabled, onContinue }) {
   const total = selectedServices.reduce((sum, s) => sum + s.price, 0);
 
@@ -66,8 +78,18 @@ export default function BookingSidebar({
     (currentStep === 2 && (!selectedDate || !selectedTime));
 
   return (
-    <div className="sticky top-6 self-start bg-white rounded-xl border border-gray-100 p-6 space-y-5">
-      <div>
+    <div className="sticky top-6 self-start bg-white rounded-xl border border-gray-100 overflow-hidden space-y-5">
+      {/* Salon banner image */}
+      <div className="relative h-28">
+        <img
+          src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=400&q=80&auto=format&fit=crop"
+          alt="Inspiring Touch Unisex Salon And Spa"
+          className="w-full h-full object-cover"
+        />
+        <div className="absolute inset-0 bg-brand/30" />
+      </div>
+
+      <div className="px-6 pb-0">
         <h2 className="font-semibold text-brand text-base leading-snug">
           Inspiring Touch Unisex Salon And Spa
         </h2>
@@ -78,7 +100,7 @@ export default function BookingSidebar({
         <p className="text-xs text-gray-400 mt-1">Across Bengaluru, Home service only</p>
       </div>
 
-      <div className="border-t border-gray-100 pt-4">
+      <div className="px-6 border-t border-gray-100 pt-4">
         {selectedServices.length === 0 ? (
           <p className="text-sm text-gray-400 italic">No services selected yet.</p>
         ) : (
@@ -100,7 +122,9 @@ export default function BookingSidebar({
         )}
       </div>
 
-      <ContinueButton disabled={isContinueDisabled} onClick={onContinue} className="w-full" />
+      <div className="px-6 pb-6">
+        <ContinueButton disabled={isContinueDisabled} onClick={onContinue} className="w-full" />
+      </div>
     </div>
   );
 }

@@ -17,13 +17,13 @@ export default function ConfirmationModal({ onClose }) {
         </h3>
 
         <p className="text-sm text-gray-400 mt-3 leading-relaxed">
-          This is a sample project — payment integration is yet to be added. In a live
+          This is a sample project. Payment integration is yet to be added. In a live
           version, you would be redirected to complete your payment here.
         </p>
 
         <button
           onClick={onClose}
-          className="mt-6 w-full bg-brand text-white py-3 rounded-xl font-semibold text-sm hover:bg-gray-800 transition-colors"
+          className="mt-6 w-full bg-brand text-white py-3 rounded-xl font-semibold text-sm hover:bg-brand-dark transition-colors"
         >
           Done
         </button>
